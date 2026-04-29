@@ -562,7 +562,7 @@
                 </div>
             </div>
             <div class="row g-4">
-                <div class="col-lg-4 col-md-6 portfolio-item" onclick="window.open('https://www.prashantdhurve.com/', '_blank')" style="cursor:pointer;">
+                <div class="col-lg-4 col-md-6 portfolio-item" onclick="window.open('https://pd-62-folio.vercel.app/', '_blank')" style="cursor:pointer;">
                     <div class="team-item position-relative">
                         <img class="img-fluid rounded" src="img/team3.png" alt="">
                         <div class="team-text bg-white rounded-end p-4">
@@ -782,17 +782,17 @@
                         <input type="hidden" name="_template" value="table">
 
                         <div style="display:flex; gap:15px; flex-wrap:wrap;">
-                            <input type="text" name="Name" placeholder="Your Name" required
+                            <input type="text" name="name" placeholder="Your Name" required
                                    style="flex:1; padding:12px; border:1px solid #ddd; border-radius:8px; outline:none; transition:0.3s;">
                             
-                            <input type="email" name="Email" placeholder="Your Email" required
+                            <input type="email" name="email" placeholder="Your Email" required
                                    style="flex:1; padding:12px; border:1px solid #ddd; border-radius:8px; outline:none; transition:0.3s;">
                         </div>
 
-                        <input type="text" name="Subject" placeholder="Subject"
+                        <input type="text" name="subject" placeholder="Subject"
                                style="width:100%; margin-top:15px; padding:12px; border:1px solid #ddd; border-radius:8px;">
 
-                        <textarea name="Message" placeholder="Message" required
+                        <textarea name="message" placeholder="Message" required
                                   style="width:100%; margin-top:15px; padding:12px; border:1px solid #ddd; border-radius:8px; height:120px;"></textarea>
 
                         <button type="submit"
@@ -812,46 +812,39 @@
 
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
 <script>
+(function(){
+    emailjs.init("AC2ZbqincjqkA5c1o"); // yaha apni public key dalna he emailjs ki
+})();
+
 function handleSubmit(e) {
     e.preventDefault();
 
     let form = document.getElementById("mainContactForm");
 
-    fetch(form.action, {
-        method: "POST",
-        body: new FormData(form)
-    })
-    .then(response => {
-        if (response.ok) {
-
-            Swal.fire({
-                icon: 'success',
-                title: 'Message Sent!',
-                text: 'We will contact you soon 😊',
-                confirmButtonColor: '#007bff'
-            });
-
-            form.reset();
-
-        } else {
-
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'Something went wrong!',
-                confirmButtonColor: '#dc3545'
-            });
-
-        }
-    })
-    .catch(() => {
+    emailjs.sendForm(
+        "service_w8vx4li",   // yaha service id dalna he emailjs ki
+        "template_ro254nq",  // yaha template id dalna he  emailjs ki
+        form
+    )
+    .then(function(response) {
 
         Swal.fire({
-            icon: 'warning',
-            title: 'Network Error',
-            text: 'Please try again later!',
-            confirmButtonColor: '#ffc107'
+            icon: 'success',
+            title: 'Message Sent!',
+            text: 'We will contact you soon 😊'
+        });
+
+        form.reset();
+
+    }, function(error) {
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Failed!',
+            text: 'Message not sent 😢'
         });
 
     });
